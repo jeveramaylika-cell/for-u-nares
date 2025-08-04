@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Greetings for Nares</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transform: scale(0.95);
+            animation: scaleUp 0.5s ease-out forwards;
+        }
+        
+        @keyframes scaleUp {
+            to {
+                transform: scale(1);
+            }
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            border-radius: 50%;
+            animation: confetti 5s ease-in-out infinite;
+        }
+        
+        @keyframes confetti {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(500px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        h1 {
+            color: #ff6b6b;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: #ff6b6b;
+            border-radius: 3px;
+        }
+        
+        .message {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #333;
+            margin: 30px 0;
+            white-space: pre-line;
+        }
+        
+        .from {
+            margin-top: 30px;
+            font-style: italic;
+            color: #666;
+        }
+        
+        .balloon {
+            position: absolute;
+            background-color: rgba(255,107,107,0.7);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+            }
+            50% {
+                transform: translateY(-20px) translateX(20px);
+            }
+        }
+        
+        .copy-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255,107,107,0.4);
+        }
+        
+        .copy-btn:hover {
+            background: #ff5252;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255,107,107,0.6);
+        }
+        
+        .copy-btn.copied {
+            background: #4CAF50;
+            box-shadow: 0 5px 15px rgba(76,175,80,0.4);
+        }
+        
+        .cake {
+            font-size: 3rem;
+            margin: 20px 0;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+        
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #ff6b6b;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- Confetti -->
+        <div class="confetti" style="left:10%; animation-delay:0s; background:#ff6b6b;"></div>
+        <div class="confetti" style="left:20%; animation-delay:0.5s; background:#6b6bff;"></div>
+        <div class="confetti" style="left:30%; animation-delay:1s; background:#6bff6b;"></div>
+        <div class="confetti" style="left:40%; animation-delay:1.5s; background:#ff6bff;"></div>
+        <div class="confetti" style="left:50%; animation-delay:2s; background:#ffff6b;"></div>
+        <div class="confetti" style="left:60%; animation-delay:2.5s; background:#6bffff;"></div>
+        <div class="confetti" style="left:70%; animation-delay:3s; background:#ffa500;"></div>
+        <div class="confetti" style="left:80%; animation-delay:3.5s; background:#a500ff;"></div>
+        <div class="confetti" style="left:90%; animation-delay:4s; background:#00a5ff;"></div>
+        
+        <h1>Happy Birthday Nares!</h1>
+        
+        <div class="cake">🎂</div>
+        
+        <div class="message">
+            Happy birthday nares! 🥳🥳🥳 
+            Semoga sehat selalu, panjang umur 
+            biar bisa ketemu jepe dkk terusss, 
+            makin pinter ya orang baik, 
+            semoga rezeki nya lancar 
+            biar bisa traktir bubub bubub nyaa 
+            awokawok, sekian babayyyy
+        </div>
+        
+        <button class="copy-btn" onclick="copyGreeting()">Copy Greeting</button>
+        <div id="copied" style="display: none; color: #4CAF50; margin-top: 10px;">Copied to clipboard!</div>
+        
+        <div class="signature">With love ❤️</div>
+    </div>
+
+    <script>
+        // Create floating balloons
+        function createBalloons() {
+            const colors = ['#ff6b6b', '#6b6bff', '#6bff6b', '#ff6bff', '#ffff6b', '#6bffff'];
+            const card = document.querySelector('.card');
+            
+            for (let i = 0; i < 10; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.style.width = `${Math.random() * 30 + 20}px`;
+                balloon.style.height = balloon.style.width;
+                balloon.style.left = `${Math.random() * 80 + 10}%`;
+                balloon.style.top = `${Math.random() * 50 + 30}%`;
+                balloon.style.opacity = Math.random() * 0.5 + 0.3;
+                balloon.style.animationDuration = `${Math.random() * 4 + 4}s`;
+                balloon.style.animationDelay = `${Math.random() * 2}s`;
+                balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                card.appendChild(balloon);
+            }
+        }
+        
+        // Copy greeting to clipboard
+        function copyGreeting() {
+            const greetingText = `Happy birthday nares! 🥳🥳🥳 semoga sehat selalu, panjang umur biar bisa ketemu jepe dkk terusss, makin pinter ya orang baik, semoga rezeki nya lancar biar bisa traktir bubub bubub nyaa awokawok, sekian babayyyy`;
+            
+            navigator.clipboard.writeText(greetingText).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                const copiedText = document.getElementById('copied');
+                
+                btn.classList.add('copied');
+                btn.textContent = 'Copied!';
+                copiedText.style.display = 'block';
+                
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    btn.textContent = 'Copy Greeting';
+                    copiedText.style.display = 'none';
+                }, 2000);
+            });
+        }
+        
+        // Initialize
+        window.onload = function() {
+            createBalloons();
+        };
+    </script>
+</body>
+</html>
+
